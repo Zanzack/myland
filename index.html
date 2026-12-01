@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -248,19 +248,62 @@
             Voici une sélection de projets menés en environnement Windows Server, Linux, Active Directory, PowerShell, Azure et Docker, entre autres technologies.
         </p>
 
-        <div class="row g-4">
-            <!-- WireGuard -->
+        <!-- ============================================================
+             CATEGORIE : Cybersécurité (audit & analyse)
+             Pour ajouter une sous-catégorie Cyber : dupliquer ce bloc
+             (h5 + div.row) et changer le titre.
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">Cybersécurité (audit & analyse)</h5>
+        <div class="row g-4 mb-5">
+            <!-- Emotet -->
             <div class="col-md-6">
                 <div class="card h-100 shadow-sm border-secondary-subtle">
                     <div class="card-body">
-                        <h5 class="card-title text-primary">🔐 Déploiement d'un tunnel VPN WireGuard multi-environnements</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Mise en place d'accès VPN sécurisés et distants entre plusieurs environnements du plateau technique de formation (serveur dédié, nœud Proxmox, serveur Hyper-V, serveur OpenVPN et WireGuard), incluant la gestion des clés SSH et la résolution d'incidents d'accès.</p>
-                        <p class="card-text"><strong>Technologies :</strong> WireGuard, OpenVPN, SSH, Proxmox</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> configuration de peers VPN et utilisation d'OpenVPN pour délimiter clairement les droits d'accès selon les profils (stagiaires/formateurs), avec une VM Proxmox dédiée à chaque VPN (OpenVPN et WireGuard). Rechargement à chaud des configurations WireGuard (wg syncconf, fichier wg0.conf) sans interrompre les tunnels actifs, contrôle des connexions actives, et résolution d'un lock-out via la console noVNC de Proxmox.</p>
+                        <h5 class="card-title text-primary">🦠 Analyse du malware Emotet</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Analyse d'un échantillon du malware Emotet dans le cadre d'un exercice de formation, afin d'en comprendre le comportement et les mécanismes de propagation.</p>
+                        <p class="card-text"><strong>Technologies :</strong> VirusTotal, ANY.RUN</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> identification des indicateurs de compromission via VirusTotal et observation du comportement dynamique de l'échantillon en bac à sable (sandbox) avec ANY.RUN — une première approche concrète de l'analyse de menaces.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Lynis -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🔍 Audit de sécurité avec Lynis</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Dans le cadre de la formation AIS, audit de sécurité d'un serveur Debian avec l'outil Lynis.</p>
+                        <p class="card-text"><strong>Technologies :</strong> Linux (Debian), Lynis</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> identification des recommandations de durcissement proposées par l'outil, priorisation des actions correctives selon leur criticité, et application d'une partie des recommandations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             CATEGORIE : OSINT
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">OSINT</h5>
+        <div class="row g-4 mb-5">
+            <!-- Maigret -->
+            <div class="col-12">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🕵️ OSINT — Recherche de comptes par pseudonyme avec Maigret</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Déploiement de l'outil OSINT Maigret (recherche de comptes en ligne à partir d'un pseudonyme) via Docker sur NAS Synology, à des fins de découverte de l'outil.</p>
+                        <p class="card-text"><strong>Technologies :</strong> Maigret, <strong>Docker</strong></p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en place d'une configuration persistante (volume dédié) et prise en main de l'interface web pour l'analyse de présence en ligne à partir d'un identifiant.</p>
+                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             CATEGORIE : Systèmes & Virtualisation
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">Systèmes & Virtualisation</h5>
+        <div class="row g-4 mb-5">
             <!-- Autoclaves -->
             <div class="col-md-6">
                 <div class="card h-100 shadow-sm border-secondary-subtle">
@@ -269,18 +312,6 @@
                         <p class="card-text"><strong>Contexte :</strong> Installation d'un serveur dédié au pilotage des autoclaves de stérilisation, générant les rapports de stérilisation des ustensiles du bloc opératoire. Projet mené en coordination avec les équipes DSI du groupe et l'éditeur de la solution.</p>
                         <p class="card-text"><strong>Technologies :</strong> Windows Server (VM), VLAN, règles de pare-feu, coordination éditeur logiciel et DSI réseau</p>
                         <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> participation au choix du VLAN du serveur avec les membres de la DSI, en tenant compte de son incidence sur la facilité des mises à jour ultérieures — tous les VLAN n'ayant pas accès au WAN. Diagnostic collaboratif d'un blocage réseau avec l'éditeur et l'équipe réseau : bien que tous les ports aient été ouverts côté serveur, un port associé à un équipement réseau propre à la nouvelle solution restait fermé — création de la règle nécessaire pour rétablir le flux.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Win2019Core -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🖥️ Déploiement Windows Server 2019 Core avec rôle Hyper-V (type 1)</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Installation et administration d'un serveur Windows Server 2019 en édition Core, virtualisé sous Hyper-V (Generation 2, mémoire dynamique) — 2019 étant la dernière version disposant d'un hyperviseur de type 1 dédié (Hyper-V Server).</p>
-                        <p class="card-text"><strong>Technologies :</strong> Windows Server 2019 Core, Hyper-V, Windows Admin Center (WAC)</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> administration en ligne de commande dans un environnement Windows minimaliste et plus léger (sans interface graphique), avec restauration d'accès au pare-feu et à WAC après blocage.</p>
                     </div>
                 </div>
             </div>
@@ -297,6 +328,141 @@
                 </div>
             </div>
 
+            <!-- NAS Synology -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🗄️ Mise en service d'un NAS Synology (usage personnel & professionnel)</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Mise en service d'un NAS Synology (DSM), utilisé à la fois dans un cadre personnel et professionnel.</p>
+                        <p class="card-text"><strong>Technologies :</strong> Synology DSM, Active Backup for Business (+ Agent), Synology Drive, Photos, Download Station, File Station</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> sécurisation de l'accès (MFA, certificat, URL dédiée via DNS).<br>Gestion différenciée selon l'usage — avec liaison Active Directory en contexte professionnel, sans liaison en usage personnel — et sauvegarde de la configuration du NAS lui-même.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nextcloud -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">☁️ Déploiement et configuration de Nextcloud</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Dans le cadre de la formation TSSR, déploiement d'une solution de stockage et de partage de fichiers Nextcloud sur serveur Linux.</p>
+                        <p class="card-text"><strong>Technologies :</strong> Linux (Debian), Nextcloud, Apache/Nginx</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> installation et configuration de l'instance, gestion des utilisateurs et des espaces de partage.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Win2019Core -->
+            <div class="col-12">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🖥️ Déploiement Windows Server 2019 Core avec rôle Hyper-V (type 1)</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Installation et administration d'un serveur Windows Server 2019 en édition Core, virtualisé sous Hyper-V (Generation 2, mémoire dynamique) — 2019 étant la dernière version disposant d'un hyperviseur de type 1 dédié (Hyper-V Server).</p>
+                        <p class="card-text"><strong>Technologies :</strong> Windows Server 2019 Core, Hyper-V, Windows Admin Center (WAC)</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> administration en ligne de commande dans un environnement Windows minimaliste et plus léger (sans interface graphique), avec restauration d'accès au pare-feu et à WAC après blocage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             CATEGORIE : Continuité & Sauvegarde
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">Continuité & Sauvegarde</h5>
+        <div class="row g-4 mb-5">
+            <!-- PRA/PCA (solo, pleine largeur) -->
+            <div class="col-12">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">💾 Sauvegarde et restauration (PRA/PCA)</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Dans le cadre de la formation AIS, dont le référentiel prévoit explicitement de contribuer au Plan de Continuité d'Activité (PCA) et au Plan de Reprise d'Activité (PRA), exercice pratique de sauvegarde et de restauration.</p>
+                        <p class="card-text"><strong>Technologies :</strong> Windows Server Backup, jeu de sauvegarde (Jour, Semaine, Mois), sauvegarde immuable</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en application des notions de RTO (temps maximal d'interruption acceptable d'un service) et RPO (temps maximal de perte de données acceptable), test de restauration, et mise en place d'une sauvegarde immuable pour se prémunir contre la modification ou la suppression des données sauvegardées.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             CATEGORIE : Réseau & Accès distant
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">Réseau & Accès distant</h5>
+        <div class="row g-4 mb-5">
+            <!-- WireGuard -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🔐 Déploiement d'un tunnel VPN WireGuard multi-environnements</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Mise en place d'accès VPN sécurisés et distants entre plusieurs environnements du plateau technique de formation (serveur dédié, nœud Proxmox, serveur Hyper-V, serveur OpenVPN et WireGuard), incluant la gestion des clés SSH et la résolution d'incidents d'accès.</p>
+                        <p class="card-text"><strong>Technologies :</strong> WireGuard, OpenVPN, SSH, Proxmox</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> configuration de peers VPN et utilisation d'OpenVPN pour délimiter clairement les droits d'accès selon les profils (stagiaires/formateurs), avec une VM Proxmox dédiée à chaque VPN (OpenVPN et WireGuard). Rechargement à chaud des configurations WireGuard (wg syncconf, fichier wg0.conf) sans interrompre les tunnels actifs, contrôle des connexions actives, et résolution d'un lock-out via la console noVNC de Proxmox.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NetBird & Technitium -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🌐 Réseau overlay auto-hébergé — NetBird & Technitium DNS</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Déploiement d'une infrastructure VPN mesh auto-hébergée (NetBird : Management, Signal, Relay, Dashboard) sur NAS Synology via Docker, avec certificat Let's Encrypt (challenge DNS-01 via API OVH) derrière un reverse proxy Traefik, couplée à un serveur DNS local (Technitium) pour la résolution interne et un filtrage réseau maîtrisé (listes de blocage publicitaires, restrictions choisies selon les besoins).</p>
+                        <p class="card-text"><strong>Technologies :</strong> NetBird, <strong>Docker</strong>, Traefik, Let's Encrypt (DNS-01/OVH), Technitium DNS Server</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en place d'un reverse proxy avec certificat automatisé, gestion de plusieurs peers (NAS, PC, mobile) avec accès distant sans ouverture de ports classique, et dépannage de bout en bout suite à un incident matériel (résolution DNS, connectivité réseau overlay, relance des conteneurs après redémarrage).</p>
+                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RustDesk -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🖱️ Serveur RustDesk auto-hébergé (hbbs/hbbr)</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Suite à la perte de connexion via le serveur RustDesk public après plusieurs mois d'usage, déploiement d'un serveur RustDesk auto-hébergé (hbbs/hbbr) via Docker sur NAS Synology, avec DDNS et redirection de ports dédiée sur la box internet.</p>
+                        <p class="card-text"><strong>Technologies :</strong> RustDesk, <strong>Docker</strong>, DDNS, redirection de ports</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en place de la redirection de ports (TCP/UDP) vers le NAS, et diagnostic/résolution d'un incident de démarrage du conteneur suite à un arrêt brutal du NAS (résidu de configuration réseau Docker).</p>
+                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- phpIPAM -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">🗂️ Déploiement d'un outil IPAM avec phpIPAM</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Déploiement de phpIPAM (gestion d'adresses IP) via Docker sur NAS Synology, en parallèle du déploiement de Nextcloud, afin de centraliser la documentation du plan d'adressage IP du laboratoire personnel.</p>
+                        <p class="card-text"><strong>Technologies :</strong> phpIPAM (images officielles phpipam-www, phpipam-cron), MariaDB, <strong>Docker</strong></p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> résolution d'un conflit de port avec un autre conteneur, réorganisation de l'arborescence par défaut vers des sections personnalisées (LAN, VPN-Overlay, Virtualisation), et vérification active des sous-réseaux avant leur intégration dans l'outil.</p>
+                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             CATEGORIE : Supervision
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">Supervision</h5>
+        <div class="row g-4 mb-5">
+            <!-- Supervision -->
+            <div class="col-12">
+                <div class="card h-100 shadow-sm border-secondary-subtle">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">📊 Supervision d'infrastructure — Zabbix, Prometheus/Grafana & Centreon</h5>
+                        <p class="card-text"><strong>Contexte :</strong> Mise en place de plusieurs solutions de supervision en laboratoire personnel (NAS Synology, Docker), afin de comparer les approches et superviser à la fois le NAS et un poste Windows.</p>
+                        <p class="card-text"><strong>Technologies :</strong> Zabbix, Prometheus, Grafana, Centreon, SNMP, <strong>Docker</strong></p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> configuration d'agents et d'exporters (node_exporter, windows_exporter), construction de dashboards Grafana, et mise en place d'une supervision SNMP complète sous Centreon (hôtes NAS et Windows, checks CPU/RAM/stockage/réseau personnalisés) incluant la création de commandes et la résolution d'incidents liés aux permissions et au rechargement du moteur de supervision.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             CATEGORIE : Identité & Annuaire (AD / IAM)
+             ============================================================ -->
+        <h5 class="text-secondary mb-3">Identité & Annuaire (AD / IAM)</h5>
+        <div class="row g-4">
             <!-- IAM étude -->
             <div class="col-md-6">
                 <div class="card h-100 shadow-sm border-secondary-subtle">
@@ -323,18 +489,6 @@
                         <p class="card-text"><strong>Contexte :</strong> Déploiement et administration de ressources sur Microsoft Azure, pratique dans le cadre d'un laboratoire sur la plateforme de labs en ligne Skillable utilisée dans le cadre de mon activité de formateur TSSR, avec un focus sur la gestion des identités, le contrôle d'accès et la sécurité.</p>
                         <p class="card-text"><strong>Technologies :</strong> Azure Key Vault, Microsoft Sentinel, Entra ID, RBAC/IAM</p>
                         <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> import en masse d'utilisateurs dans Entra ID, attribution de rôles via RBAC (Role-Based Access Control) pour appliquer le principe du moindre privilège, stockage sécurisé de secrets avec Key Vault, et prise en main de Microsoft Sentinel pour la supervision de sécurité.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emotet -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🦠 Analyse du malware Emotet</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Analyse d'un échantillon du malware Emotet dans le cadre d'un exercice de formation, afin d'en comprendre le comportement et les mécanismes de propagation.</p>
-                        <p class="card-text"><strong>Technologies :</strong> VirusTotal, ANY.RUN</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> identification des indicateurs de compromission via VirusTotal et observation du comportement dynamique de l'échantillon en bac à sable (sandbox) avec ANY.RUN — une première approche concrète de l'analyse de menaces.</p>
                     </div>
                 </div>
             </div>
@@ -366,125 +520,13 @@
             </div>
 
             <!-- AD-3 mdp expirés -->
-            <div class="col-md-6">
+            <div class="col-12">
                 <div class="card h-100 shadow-sm border-secondary-subtle">
                     <div class="card-body">
                         <h5 class="card-title text-primary">🔒 Audit des mots de passe expirés (AD)</h5>
                         <p class="card-text"><strong>Contexte :</strong> Script PowerShell listant les comptes AD dont le mot de passe dépasse 90 jours d'ancienneté.</p>
                         <p class="card-text"><strong>Technologies :</strong> PowerShell, module ActiveDirectory, export Excel</p>
                         <p class="card-text"><strong>Ce que j'en retiens :</strong> repère les mots de passe anciens et actifs, pour ajuster la politique de sécurité si besoin.</p>
-                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PRA/PCA (solo, pleine largeur) -->
-            <div class="col-12">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">💾 Sauvegarde et restauration (PRA/PCA)</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Dans le cadre de la formation AIS, dont le référentiel prévoit explicitement de contribuer au Plan de Continuité d'Activité (PCA) et au Plan de Reprise d'Activité (PRA), exercice pratique de sauvegarde et de restauration.</p>
-                        <p class="card-text"><strong>Technologies :</strong> Windows Server Backup, jeu de sauvegarde (Jour, Semaine, Mois), sauvegarde immuable</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en application des notions de RTO (temps maximal d'interruption acceptable d'un service) et RPO (temps maximal de perte de données acceptable), test de restauration, et mise en place d'une sauvegarde immuable pour se prémunir contre la modification ou la suppression des données sauvegardées.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Lynis -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🔍 Audit de sécurité avec Lynis</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Dans le cadre de la formation AIS, audit de sécurité d'un serveur Debian avec l'outil Lynis.</p>
-                        <p class="card-text"><strong>Technologies :</strong> Linux (Debian), Lynis</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> identification des recommandations de durcissement proposées par l'outil, priorisation des actions correctives selon leur criticité, et application d'une partie des recommandations.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- phpIPAM -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🗂️ Déploiement d'un outil IPAM avec phpIPAM</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Déploiement de phpIPAM (gestion d'adresses IP) via Docker sur NAS Synology, en parallèle du déploiement de Nextcloud, afin de centraliser la documentation du plan d'adressage IP du laboratoire personnel.</p>
-                        <p class="card-text"><strong>Technologies :</strong> phpIPAM (images officielles phpipam-www, phpipam-cron), MariaDB, <strong>Docker</strong></p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> résolution d'un conflit de port avec un autre conteneur, réorganisation de l'arborescence par défaut vers des sections personnalisées (LAN, VPN-Overlay, Virtualisation), et vérification active des sous-réseaux avant leur intégration dans l'outil.</p>
-                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NAS Synology -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🗄️ Mise en service d'un NAS Synology (usage personnel & professionnel)</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Mise en service d'un NAS Synology (DSM), utilisé à la fois dans un cadre personnel et professionnel.</p>
-                        <p class="card-text"><strong>Technologies :</strong> Synology DSM, Active Backup for Business (+ Agent), Synology Drive, Photos, Download Station, File Station</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> sécurisation de l'accès (MFA, certificat, URL dédiée via DNS).<br>Gestion différenciée selon l'usage — avec liaison Active Directory en contexte professionnel, sans liaison en usage personnel — et sauvegarde de la configuration du NAS lui-même.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nextcloud -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">☁️ Déploiement et configuration de Nextcloud</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Dans le cadre de la formation TSSR, déploiement d'une solution de stockage et de partage de fichiers Nextcloud sur serveur Linux.</p>
-                        <p class="card-text"><strong>Technologies :</strong> Linux (Debian), Nextcloud, Apache/Nginx</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> installation et configuration de l'instance, gestion des utilisateurs et des espaces de partage.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Supervision -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">📊 Supervision d'infrastructure — Zabbix, Prometheus/Grafana & Centreon</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Mise en place de plusieurs solutions de supervision en laboratoire personnel (NAS Synology, Docker), afin de comparer les approches et superviser à la fois le NAS et un poste Windows.</p>
-                        <p class="card-text"><strong>Technologies :</strong> Zabbix, Prometheus, Grafana, Centreon, SNMP, <strong>Docker</strong></p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> configuration d'agents et d'exporters (node_exporter, windows_exporter), construction de dashboards Grafana, et mise en place d'une supervision SNMP complète sous Centreon (hôtes NAS et Windows, checks CPU/RAM/stockage/réseau personnalisés) incluant la création de commandes et la résolution d'incidents liés aux permissions et au rechargement du moteur de supervision.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NetBird & Technitium -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🌐 Réseau overlay auto-hébergé — NetBird & Technitium DNS</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Déploiement d'une infrastructure VPN mesh auto-hébergée (NetBird : Management, Signal, Relay, Dashboard) sur NAS Synology via Docker, avec certificat Let's Encrypt (challenge DNS-01 via API OVH) derrière un reverse proxy Traefik, couplée à un serveur DNS local (Technitium) pour la résolution interne et un filtrage réseau maîtrisé (listes de blocage publicitaires, restrictions choisies selon les besoins).</p>
-                        <p class="card-text"><strong>Technologies :</strong> NetBird, <strong>Docker</strong>, Traefik, Let's Encrypt (DNS-01/OVH), Technitium DNS Server</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en place d'un reverse proxy avec certificat automatisé, gestion de plusieurs peers (NAS, PC, mobile) avec accès distant sans ouverture de ports classique, et dépannage de bout en bout suite à un incident matériel (résolution DNS, connectivité réseau overlay, relance des conteneurs après redémarrage).</p>
-                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Maigret -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🕵️ OSINT — Recherche de comptes par pseudonyme avec Maigret</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Déploiement de l'outil OSINT Maigret (recherche de comptes en ligne à partir d'un pseudonyme) via Docker sur NAS Synology, à des fins de découverte de l'outil.</p>
-                        <p class="card-text"><strong>Technologies :</strong> Maigret, <strong>Docker</strong></p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en place d'une configuration persistante (volume dédié) et prise en main de l'interface web pour l'analyse de présence en ligne à partir d'un identifiant.</p>
-                        <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RustDesk -->
-            <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-secondary-subtle">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">🖱️ Serveur RustDesk auto-hébergé (hbbs/hbbr)</h5>
-                        <p class="card-text"><strong>Contexte :</strong> Suite à la perte de connexion via le serveur RustDesk public après plusieurs mois d'usage, déploiement d'un serveur RustDesk auto-hébergé (hbbs/hbbr) via Docker sur NAS Synology, avec DDNS et redirection de ports dédiée sur la box internet.</p>
-                        <p class="card-text"><strong>Technologies :</strong> RustDesk, <strong>Docker</strong>, DDNS, redirection de ports</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en place de la redirection de ports (TCP/UDP) vers le NAS, et diagnostic/résolution d'un incident de démarrage du conteneur suite à un arrêt brutal du NAS (résidu de configuration réseau Docker).</p>
                         <p class="card-text mb-0"><em class="text-muted small">Développé avec l'appui d'un outil IA.</em></p>
                     </div>
                 </div>
