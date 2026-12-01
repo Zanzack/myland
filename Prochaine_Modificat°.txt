@@ -1,3 +1,43 @@
+Structure de mon Portfolio
+
+Jean-Jacques
+Titre du poste ...
+
+À propos 		(Phrase accroche, présentation)
+Compétences	
+		Systèmes, Réseau & Infrastructure
+		Sécurité, Identité & Outils	(Ajouter compétences Cyber …)	
+
+Projets		Mettre des sous catégories (plusieurs en Cyber, OSINT, Détection, ...à affiner)
+	Liste 		Déploiement d'un tunnel VPN WireGuard multi-environnements
+			Déploiement d'un serveur de pilotage d'autoclaves de stérilisation
+			Déploiement Windows Server 2019 Core avec rôle Hyper-V (type 1)
+			Mise à niveau du serveur de traçabilité des poches de sang
+			Étude de solutions IAM (Identity & Access Management)
+			Gestion des identités et sécurité sur Microsoft Azure
+			Analyse du malware Emotet
+			Détection et comptage des doublons Nom/Prénom (AD)
+			Dernière connexion utilisateur (AD)
+			Audit des mots de passe expirés (AD)
+			Sauvegarde et restauration (PRA/PCA)
+			Audit de sécurité avec Lynis
+			Déploiement et configuration de Nextcloud
+			Supervision d'infrastructure — Zabbix, Prometheus/Grafana & Centreon
+			Réseau overlay auto-hébergé — NetBird & Technitium DNS
+			OSINT — Recherche de comptes par pseudonyme avec Maigret
+			Serveur RustDesk auto-hébergé (hbbs/hbbr)
+
+
+Certificats & Titres	
+
+Contact			(Formulaire)
+
+____________________________________________________________________________________________
+____________________________________________________________________________________________
+____________________________________________________________________________________________
+____________________________________________________________________________________________
+
+
 
 Profil CTF
 
