@@ -9,9 +9,13 @@ Titre du poste ...
 		Sécurité, Identité & Outils	(Ajouter compétences Cyber …)	
 
 *  Projets		(avec sous catégories)  
+
+    -->     CTFs, Challenges (Cracking, Inforensique, Web, OSINT, Exploitation de services, Stéganographie)
+
+https://cyberini.com/profil-ctf/?j=zz
+
 	Cybersécurité (audit & analyse)
 	OSINT
-    -->     CTFs/Récompenses/portfolio   .. A ajouter ..
 	Systèmes & Virtualisation
 	Continuité & Sauvegarde
 	Réseau & Accès distant
