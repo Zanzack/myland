@@ -13,6 +13,8 @@ Titre du poste ...
     -->     CTFs, Challenges (Cracking, Inforensique, Web, OSINT, Exploitation de services, Stéganographie)
 
 https://cyberini.com/profil-ctf/?j=zz
+https://tryhackme.com/p/Zanzack69?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=e05c40c7a20f&utm_source=copy&share_date=2026-12-08&sharerId=6afd59d5eda1f71b32aceba5
+
 
 	Cybersécurité (audit & analyse)
 	OSINT
