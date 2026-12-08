@@ -11,6 +11,7 @@ Titre du poste ...
 *  Projets		(avec sous catégories)  
 	Cybersécurité (audit & analyse)
 	OSINT
+    -->     CTFs/Récompenses/portfolio   .. A ajouter ..
 	Systèmes & Virtualisation
 	Continuité & Sauvegarde
 	Réseau & Accès distant
