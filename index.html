@@ -7,6 +7,15 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Police unique pour tout le site (priorité sur css/style.css) -->
+    <style>
+        :root { --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        body, h1, h2, h3, h4, h5, h6, p, li, a, span, em, strong, small,
+        .navbar-brand, .nav-link, .btn, .card, .form-control, .form-label, button, input, textarea {
+            font-family: var(--bs-body-font-family) !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -317,10 +326,10 @@
                     <div class="card-body">
                         <h5 class="card-title text-primary">📡 Scanner de ports en Bash</h5>
                         <p class="card-text"><strong>Contexte :</strong> Construction d'un scanner de ports TCP dans le cadre de ma formation en cybersécurité. Sans plage indiquée, le script teste une liste de ports courants ; avec une plage, il balaie les ports demandés.<br>
-                        <code style="color:#6c757d;background:none;text-decoration:none;font-family:inherit;font-size:inherit;">./scanner_port.sh mon-site.fr</code> — ports courants<br>
-                        <code style="color:#6c757d;background:none;text-decoration:none;font-family:inherit;font-size:inherit;">./scanner_port.sh mon-site.fr 1 1024</code> — plage de ports</p>
+                        <span style="color:#6c757d;">./scanner_port.sh mon-site.fr</span> — ports courants<br>
+                        <span style="color:#6c757d;">./scanner_port.sh mon-site.fr 1 1024</span> — plage de ports</p>
                         <p class="card-text"><strong>Technologies :</strong> Bash, /dev/tcp, timeout</p>
-                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en pratique du scripting Bash : paramètres positionnels (<code style="color:#6c757d;background:none;text-decoration:none;font-family:inherit;font-size:inherit;">$1</code>, <code style="color:#6c757d;background:none;text-decoration:none;font-family:inherit;font-size:inherit;">$#</code>), tableau de ports, fonction réutilisable, boucles, tests conditionnels, lecture du code retour (<code style="color:#6c757d;background:none;text-decoration:none;font-family:inherit;font-size:inherit;">$?</code>) pour déterminer l'état d'un port, avec un délai maximal d'une seconde par tentative.</p>
+                        <p class="card-text mb-0"><strong>Ce que j'en retiens :</strong> mise en pratique du scripting Bash : paramètres positionnels (<span style="color:#6c757d;">$1</span>, <span style="color:#6c757d;">$#</span>), tableau de ports, fonction réutilisable, boucles, tests conditionnels, lecture du code retour (<span style="color:#6c757d;">$?</span>) pour déterminer l'état d'un port, avec un délai maximal d'une seconde par tentative.</p>
                     </div>
                 </div>
             </div>
